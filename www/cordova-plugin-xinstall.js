@@ -1,4 +1,3 @@
-cordova.define("cordova-plugin-xinstall.xinstall", function(require, exports, module) {
 var exec = require('cordova/exec');
 
 module.exports = {
@@ -96,4 +95,3 @@ module.exports = {
 	    exec(pass, pass, "XinstallPlugin", "reportShareByXinShareId",[userId]);
 	}
 };
-});

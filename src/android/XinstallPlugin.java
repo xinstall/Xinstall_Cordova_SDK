@@ -177,11 +177,6 @@ public class XinstallPlugin extends CordovaPlugin {
 		if (args != null && !args.isNull(2)) {
 		    gaid = args.optString(2);
         }
-		boolean isPremission = true;
-		if (args != null && !args.isNull(3)) {
-		    isPremission = args.optBoolean(3);
-        }
-
 		final XINConfiguration configuration = XINConfiguration.Builder().adEnable(true);
 		if (!"".equals(gaid)) {
 		    configuration.gaid(gaid);
@@ -190,19 +185,9 @@ public class XinstallPlugin extends CordovaPlugin {
             configuration.oaid(oaid);
         }
 
-        if (isPremission) {
-            XInstall.initWithPermission(cordova.getContext(), configuration, new Runnable() {
-                @Override
-                public void run() {
-                    initialized();
-					callbackContext.success();
-                }
-            });
-        } else {
-            XInstall.init(cordova.getContext(),configuration);
-            initialized();
-			callbackContext.success();
-        }
+        XInstall.init(cordova.getContext(), configuration);
+        initialized();
+		callbackContext.success();
 	}
 
     private void initialized() {
